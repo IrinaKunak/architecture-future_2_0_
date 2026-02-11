@@ -1,0 +1,98 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+title Будущее 2.0 — целевая архитектура
+
+SHOW_PERSON_OUTLINE()
+
+Person(bizUser, "Бизнес-пользователь", "Сотрудник: аналитик, руководитель, экономист, операционист")
+Person(dataEng, "Инженер данных", "Готовит наборы данных и следит за качеством/загрузками")
+
+System_Boundary(cloud, "Облачная инфраструктура") {
+
+  Container(iam, "Сервис доступа", "SSO/RBAC", "Единая авторизация и роли для портала и BI")
+  Container(catalog, "Каталог данных", "Metadata/Date Catalog", "Описание наборов данных, владельцы, правила доступа")
+  Container(dq, "Проверки качества данных", "DQ Rules", "Базовые проверки: полнота, корректность, дубликаты")
+
+  Container(eventBus, "Шина событий/очередь", "Message Bus", "Передача событий между доменами")
+  Container(ingest, "Сервис загрузки данных", "ETL/ELT", "Забирает данные из доменов и партнеров, кладет в хранилище")
+
+  Container(lakeRaw, "Хранилище данных RAW", "Object Storage", "Сырые данные")
+  Container(lakeCur, "Хранилище данных Curated", "Lakehouse", "Подготовленные данные")
+
+  Container(warehouse, "Аналитическое хранилище/витрины", "DWH/Marts", "Быстрые отчеты по ключевым показателям")
+  Container(semantic, "Семантический слой", "Metrics Model", "Единые показатели и определения")
+
+  Container(portal, "Портал самообслуживания", "Web", "Поиск наборов данных, конструктор отчетов, выгрузки")
+  Container(bi, "BI-инструмент", "Power BI", "Дашборды и отчеты")
+
+  Container_Boundary(medDomain, "Домен: Медицина") {
+    Container(medOps, "Операционная медсистема", "App/DB", "Работа клиник: приемы, услуги, расписания и т.п.")
+    Container(legacyDwh, "Легаси DWH", "SQL Server 2008", "Историческое хранилище и старая логика")
+    Container(powerBuilder, "Легаси UI", "PowerBuilder", "Интерфейс операторов")
+  }
+
+  Container_Boundary(finDomain, "Домен: Финтех") {
+    Container(finCore, "Финтех-сервисы", "Java/Golang", "Счета, кредиты, платежи, финансовые операции")
+  }
+
+  Container_Boundary(aiDomain, "Домен: ИИ") {
+    Container(aiSvc, "ИИ-сервисы", "Python", "Диагностика и рекомендации")
+    Container(aiStore, "Хранилище для ИИ-данных", "Secure Storage", "Отдельное защищенное хранилище")
+  }
+
+  Container_Boundary(corpDomain, "Домен: Корпоративные данные") {
+    Container(hr, "HR", "App/DB", "Сотрудники, подразделения")
+    Container(inv, "Инвентаризация", "App/DB", "Оборудование, расходники, склад")
+    Container(finRep, "Финансовая отчетность", "App/DB", "Вся финансовая отчетность")
+  }
+
+  Container_Boundary(partners, "Внешние партнеры") {
+    System_Ext(pharma, "Фарм-компании", "Данные о поставках, товарах, справочниках")
+    System_Ext(device, "Производитель оборудования", "Телеметрия, обслуживание, устройства")
+  }
+}
+
+Rel(bizUser, portal, "Собирает отчеты и выгрузки", "HTTPS")
+Rel(bizUser, bi, "Смотрит дашборды", "HTTPS")
+
+Rel(portal, catalog, "Ищет наборы данных и их описания", "API")
+Rel(portal, semantic, "Собирает показатели", "API/SQL")
+Rel(bi, semantic, "Читает показатели и витрины", "SQL/Connector")
+
+Rel(dataEng, catalog, "Описывает наборы данных, владельцев, правила", "")
+Rel(dataEng, dq, "Настраивает проверки качества", "")
+
+Rel(ingest, lakeRaw, "Кладет сырые данные", "")
+Rel(lakeRaw, lakeCur, "Подготовка/очистка", "")
+Rel(lakeCur, warehouse, "Загрузка витрин", "")
+Rel(warehouse, semantic, "Публикация показателей", "")
+
+Rel(eventBus, ingest, "События/сообщения для загрузки и обновлений", "")
+
+Rel(medOps, eventBus, "События (запись, услуга, визит, статус оплаты)", "")
+Rel(finCore, eventBus, "События (платеж, счет, кредит)", "")
+Rel(hr, ingest, "Периодическая загрузка", "")
+Rel(inv, ingest, "Периодическая загрузка", "")
+Rel(finRep, ingest, "Периодическая загрузка", "")
+Rel(pharma, ingest, "Интеграция по API", "")
+Rel(device, eventBus, "Поток событий", "")
+
+Rel(legacyDwh, ingest, "Экспорт данных для миграции", "")
+Rel(powerBuilder, legacyDwh, "Работа со старой базой", "")
+
+Rel(medOps, aiStore, "Медданные для ИИ", "")
+Rel(aiSvc, aiStore, "Чтение/запись для обучения", "")
+Rel(aiSvc, medOps, "Возвращает результаты в медсистему", "API")
+
+Rel(iam, portal, "Авторизация и роли", "SSO/OAuth")
+Rel(iam, bi, "Авторизация и роли", "SSO")
+Rel(catalog, iam, "Проверяет права на наборы данных", "API")
+
+note right of portal
+В витрину НЕ попадают:
+- медкарты
+- истории болезни
+- результаты исследований
+end note
+
+@enduml

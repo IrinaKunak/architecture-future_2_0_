@@ -1,0 +1,79 @@
+@startuml
+title Будущее 2.0 — Междоменные потоки данных
+
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam linetype ortho
+
+rectangle "Аналитик" as User
+rectangle "Сотрудник клиники" as ClinicStaff
+rectangle "Партнёр: Фармацевтика" as Pharma
+rectangle "Партнёр: Производитель\nмедоборудования" as Device
+
+rectangle "P1.1\nВедение приёмов и услуг\n(операционная работа)\nДомен Клиники" as P_ClinicOps #LightGray
+
+rectangle "P1.2\nФинансовые операции\n(счета/кредиты/платежи)\nДомен Финтех" as P_FinOps #LightGray
+
+rectangle "P1.3\nИИ-обработка медданных\n(анализ/рекомендации)\nДомен ИИ" as P_AI #LightGray
+
+rectangle "P1.4\nПриём данных в платформу\n(интеграции/выгрузки)\nПлатформа данных" as P_Ingest #LightGray
+
+rectangle "P1.5\nПодготовка данных для аналитики\n(очистка/приведение)\nПлатформа данных" as P_Curate #LightGray
+
+rectangle "P1.6\nСборка витрин и показателей\n(быстрые отчёты)\nПлатформа данных" as P_Marts #LightGray
+
+rectangle "P1.7\nСамообслуживание\n(поиск/конструктор/выгрузка)\nВитрина данных" as P_SelfService #LightGray
+
+rectangle "P1.8\nУправление доступом\n(роли/права)\nБезопасность" as P_Access #LightGray
+
+database "D1 Защищённые медданные\n(медкарты/истории/исследования)\nНЕ ДЛЯ АНАЛИТИКИ" as D_MedSecure
+database "D2 Хранилище финданных\n(банк)" as D_FinDB
+database "D3 Очередь/шина событий\n(обмен между доменами)" as D_Bus
+
+database "D4 RAW-слой\n(сырые данные)" as D_Raw
+database "D5 Curated-слой\n(подготовленные данные\nдля аналитики)" as D_Curated
+database "D6 Витрины/аналитическое хранилище" as D_Marts
+
+database "D7 Каталог данных\n(описания наборов,\nвладельцы, права)" as D_Catalog
+
+database "D8 Легаси DWH\n(SQL Server 2008)\n" as D_LegacyDWH
+
+
+ClinicStaff --> P_ClinicOps : Работа клиники\n(приём, услуга, визит)
+P_ClinicOps --> D_MedSecure : Запись медданных
+P_ClinicOps --> D_Bus : События для интеграций
+
+
+D_Bus --> P_FinOps : События из клиники\n(счёт/оплата/кредит)
+
+P_FinOps --> D_FinDB : Финоперации\n(платежи, счета, кредиты)
+
+P_FinOps --> D_Bus : События статусов\nплатёжей и кредитов\n + идентификаторы
+
+D_Bus --> P_ClinicOps : Статусы из финтех\nидентификаторы + статус
+
+D_MedSecure --> P_AI : Данные для ИИ\n(по правилам доступа)\nMEDICAL
+P_AI --> P_ClinicOps : Результат ИИ\nбез передачи медданных
+
+P_ClinicOps --> P_Ingest : Экспорт для аналитики БЕЗ MEDICAL
+P_FinOps --> P_Ingest : Экспорт для аналитики
+Pharma --> P_Ingest : Данные,\nвыгрузки
+Device --> P_Ingest : Данные,\nвыгрузки
+
+
+D_LegacyDWH --> P_Ingest : Выгрузка исторических данных
+P_Ingest --> D_Raw : Сырые данные
+D_Raw --> P_Curate : Данные для подготовки
+P_Curate --> D_Curated : Подготовленные наборы
+D_Curated --> P_Marts : Данные для витрин
+P_Marts --> D_Marts : Витрины + показатели
+
+User --> P_SelfService : Конструктор отчёта\nпо своим правам
+
+P_SelfService --> D_Catalog : Найти набор данных,\nпонять смысл и владельца
+P_Access --> D_Catalog : Правила доступа
+P_SelfService --> P_Access : Проверка прав
+
+D_Marts --> P_SelfService : Данные для отчётов
+
+@enduml
