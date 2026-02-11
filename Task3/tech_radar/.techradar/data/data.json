@@ -1,0 +1,433 @@
+{
+  "releases": [
+    "2026-01-10"
+  ],
+  "tags": [
+    "ai",
+    "analytics",
+    "bi",
+    "bigdata",
+    "cloud",
+    "compliance",
+    "domains",
+    "dwh",
+    "etl",
+    "existing",
+    "fintech",
+    "governance",
+    "iac",
+    "integration",
+    "legacy",
+    "new",
+    "partners",
+    "portal",
+    "scalability",
+    "security",
+    "self-service",
+    "ui"
+  ],
+  "items": [
+    {
+      "id": "airflow",
+      "release": "2026-01-10",
+      "title": "Apache Airflow (планирование загрузок и витрин)",
+      "ring": "trial",
+      "quadrant": "tools",
+      "body": "<p>Планирование и контроль загрузок данных и расчёта витрин.</p>\n<p><strong>Сценарии:</strong> ускорение отчётов и предсказуемые ежедневные расчёты.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "etl",
+        "new"
+      ],
+      "position": [
+        291,
+        625
+      ]
+    },
+    {
+      "id": "apache-camel",
+      "release": "2026-01-10",
+      "title": "Apache Camel (старая шина интеграций)",
+      "ring": "hold",
+      "quadrant": "tools",
+      "body": "<p>Историческая шина данных для интеграций.</p>\n<p><strong>Сценарии:</strong> текущий обмен данными между системами.</p>\n<p><strong>Почему hold:</strong> усложняет подключение новых партнёров и доменов.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "legacy",
+        "integration"
+      ],
+      "position": [
+        202,
+        729
+      ]
+    },
+    {
+      "id": "golang",
+      "release": "2026-01-10",
+      "title": "Golang (финтех-сервисы)",
+      "ring": "adopt",
+      "quadrant": "languages-and-frameworks",
+      "body": "<p>Используется в финтех-направлении.</p>\n<p><strong>Сценарии:</strong> банковские сервисы, транзакции, счета.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "fintech",
+        "existing"
+      ],
+      "position": [
+        338,
+        317
+      ]
+    },
+    {
+      "id": "vault",
+      "release": "2026-01-10",
+      "title": "HashiCorp Vault",
+      "ring": "assess",
+      "quadrant": "tools",
+      "body": "<p><strong>Что это:</strong> хранение паролей/ключей вне Terraform и репозитория.</p>\n<p><strong>Сценарии:</strong>  </p>\n<ul>\n<li>Безопасный запуск портала и сервисов.  </li>\n<li>Снижение рисков утечки секретов.</li>\n</ul>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "security",
+        "new"
+      ],
+      "position": [
+        211,
+        645
+      ]
+    },
+    {
+      "id": "java",
+      "release": "2026-01-10",
+      "title": "Java (финтех-сервисы)",
+      "ring": "adopt",
+      "quadrant": "languages-and-frameworks",
+      "body": "<p>Используется в финтех-сервисах рядом с Golang.</p>\n<p><strong>Сценарии:</strong> банковские сервисы, интеграции, расчёты.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "fintech",
+        "existing"
+      ],
+      "position": [
+        278,
+        288
+      ]
+    },
+    {
+      "id": "keycloak",
+      "release": "2026-01-10",
+      "title": "Keycloak (SSO и роли доступа к порталу)",
+      "ring": "assess",
+      "quadrant": "tools",
+      "body": "<p><strong>Что это:</strong> единая авторизация и роли доступа к отчётам и витринам.</p>\n<p><strong>Сценарии:</strong>  </p>\n<ul>\n<li>Разный доступ для клиник, головного офиса, финтеха, ИИ.  </li>\n<li>Соответствие требованиям по мед/фин данным.</li>\n</ul>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "security",
+        "compliance",
+        "new"
+      ],
+      "position": [
+        315,
+        706
+      ]
+    },
+    {
+      "id": "lakehouse",
+      "release": "2026-01-10",
+      "title": "Lakehouse: S3/Object Storage + Iceberg + Spark + Trino + Airflow",
+      "ring": "trial",
+      "quadrant": "tools",
+      "body": "<p><strong>Что это:</strong>  </p>\n<ul>\n<li>Хранение сырых и подготовленных данных в Object Storage (S3-совместимое).  </li>\n<li>Табличный формат: <strong>Apache Iceberg</strong> (даёт схему, версии, удобные запросы).  </li>\n<li>Обработка: <strong>Apache Spark</strong> (ETL/подготовка данных).  </li>\n<li>Быстрые запросы: <strong>Trino</strong> (SQL поверх Iceberg).  </li>\n<li>Планирование пайплайнов: <strong>Apache Airflow</strong>.</li>\n</ul>\n<p><strong>Какие бизнес-сценарии поддерживает:</strong>  </p>\n<ul>\n<li>Быстрое построение тяжёлых отчётов без перегруза легаси DWH.  </li>\n<li>Масштабирование под рост объёма данных (сотни ТБ).  </li>\n<li>Быстрое подключение новых доменов/источников.</li>\n</ul>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "bigdata",
+        "analytics",
+        "new"
+      ],
+      "position": [
+        179,
+        507
+      ]
+    },
+    {
+      "id": "ms-sql-server-2008",
+      "release": "2026-01-10",
+      "title": "MS SQL Server 2008 (легаси DWH)",
+      "ring": "hold",
+      "quadrant": "tools",
+      "body": "<p>Используется как центральное хранилище и место, где живёт бизнес-логика.</p>\n<p><strong>Какие бизнес-сценарии поддерживает:</strong> текущая отчётность.</p>\n<p><strong>Почему держим в hold:</strong> плохо масштабируется и замедляет выпуск изменений.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "legacy",
+        "dwh"
+      ],
+      "position": [
+        25,
+        467
+      ]
+    },
+    {
+      "id": "nodejs",
+      "release": "2026-01-10",
+      "title": "Node.js (веб-портал и интеграции UI)",
+      "ring": "assess",
+      "quadrant": "languages-and-frameworks",
+      "body": "<p>Подходит для веб-портала и серверной части UI, если будем делать отдельное приложение.</p>\n<p><strong>Сценарии:</strong> портал самообслуживания.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "portal",
+        "new"
+      ],
+      "position": [
+        290,
+        102
+      ]
+    },
+    {
+      "id": "powerbi-legacy",
+      "release": "2026-01-10",
+      "title": "Power BI напрямую поверх DWH",
+      "ring": "hold",
+      "quadrant": "tools",
+      "body": "<p>Отчёты строятся напрямую из легаси DWH.</p>\n<p><strong>Сценарии:</strong> отчётность для бизнеса.</p>\n<p><strong>Почему hold:</strong> отчёты строятся долго, высокая зависимость от DWH.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "bi",
+        "legacy"
+      ],
+      "position": [
+        320,
+        775
+      ]
+    },
+    {
+      "id": "powerbuilder",
+      "release": "2026-01-10",
+      "title": "PowerBuilder (клиент для операторов)",
+      "ring": "hold",
+      "quadrant": "tools",
+      "body": "<p>Старый интерфейс для работы в клиниках, завязан на легаси-хранилище.</p>\n<p><strong>Сценарии:</strong> работа операторов as-is.</p>\n<p><strong>Почему hold:</strong> дорого развивать и сложно интегрировать с новыми сервисами.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "legacy",
+        "ui"
+      ],
+      "position": [
+        79,
+        605
+      ]
+    },
+    {
+      "id": "powerbuilder-lang",
+      "release": "2026-01-10",
+      "title": "PowerBuilder (легаси клиент + бизнес-логика)",
+      "ring": "hold",
+      "quadrant": "languages-and-frameworks",
+      "body": "<p>Историческая технология клиник.</p>\n<p><strong>Сценарии:</strong> текущая работа операторов.</p>\n<p><strong>Почему hold:</strong> сложно развивать и интегрировать с новыми сервисами.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "legacy",
+        "ui"
+      ],
+      "position": [
+        151,
+        129
+      ]
+    },
+    {
+      "id": "python",
+      "release": "2026-01-10",
+      "title": "Python (ИИ-сервисы и обработка данных)",
+      "ring": "adopt",
+      "quadrant": "languages-and-frameworks",
+      "body": "<p>Используется в ИИ-сервисах компании.</p>\n<p><strong>Сценарии:</strong> ИИ для поддержки диагностики и обработки данных.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "ai",
+        "existing"
+      ],
+      "position": [
+        307,
+        310
+      ]
+    },
+    {
+      "id": "access-control",
+      "release": "2026-01-10",
+      "title": "RBAC: Keycloak + роли в Superset/Power BI",
+      "ring": "assess",
+      "quadrant": "tools",
+      "body": "<p><strong>Что используем:</strong></p>\n<ul>\n<li><strong>Keycloak</strong> для единой авторизации (SSO) и выдачи ролей.</li>\n<li>Роли и права на отчёты на стороне <strong>Superset/Metabase</strong> и/или <strong>Power BI</strong>.</li>\n</ul>\n<p><strong>Пример ролей:</strong></p>\n<ul>\n<li>clinic_operator (видит только клинику)</li>\n<li>finance_analyst (видит финпоказатели)</li>\n<li>head_office_manager (видит агрегированные KPI)</li>\n</ul>\n<p><strong>Какие бизнес-сценарии поддерживает:</strong></p>\n<ul>\n<li>Безопасная работа с данными по уровню доступа.</li>\n<li>Отделение мед/фин контуров и выполнение требований регуляторов.</li>\n</ul>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "security",
+        "compliance",
+        "new"
+      ],
+      "position": [
+        252,
+        685
+      ]
+    },
+    {
+      "id": "terraform",
+      "release": "2026-01-10",
+      "title": "Terraform (Infrastructure as Code)",
+      "ring": "adopt",
+      "quadrant": "tools",
+      "body": "<p>Декларативное управление инфраструктурой: сети, виртуалки, диски.</p>\n<p><strong>Сценарии:</strong> быстрый запуск сред для доменов, повторяемость инфраструктуры.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "iac",
+        "cloud"
+      ],
+      "position": [
+        280,
+        429
+      ]
+    },
+    {
+      "id": "audit-logging",
+      "release": "2026-01-10",
+      "title": "Аудит доступа к данным",
+      "ring": "assess",
+      "quadrant": "tools",
+      "body": "<p>Логи: кто и когда смотрел/выгружал данные.</p>\n<p><strong>Сценарии:</strong> требования безопасности и расследование инцидентов.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "security",
+        "compliance"
+      ],
+      "position": [
+        178,
+        616
+      ]
+    },
+    {
+      "id": "data-marts",
+      "release": "2026-01-10",
+      "title": "Витрины данных: PostgreSQL/ClickHouse (по доменам)",
+      "ring": "adopt",
+      "quadrant": "tools",
+      "body": "<p>Отдельные витрины по доменам (клиники, финтех и т.д.)\nКак хранилище витрин: <strong>PostgreSQL</strong> (простые отчёты) и/или <strong>ClickHouse</strong> (быстрые тяжёлые агрегации).</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "analytics",
+        "domains"
+      ],
+      "position": [
+        339,
+        461
+      ]
+    },
+    {
+      "id": "data-catalog",
+      "release": "2026-01-10",
+      "title": "Каталог данных (описание наборов данных и владельцев)",
+      "ring": "assess",
+      "quadrant": "tools",
+      "body": "<p>Справочник: какие наборы данных есть, кто владелец, как их использовать.</p>\n<p><strong>Сценарии:</strong> самообслуживание, прозрачность, меньше вопросов к IT.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "governance",
+        "self-service"
+      ],
+      "position": [
+        142,
+        581
+      ]
+    },
+    {
+      "id": "data-contracts",
+      "release": "2026-01-10",
+      "title": "Контракты данных: OpenAPI + JSON Schema, Avro/Protobuf + Schema Registry",
+      "ring": "assess",
+      "quadrant": "methods-and-patterns",
+      "body": "<p><strong>Что используем:</strong></p>\n<ul>\n<li>Для REST API: <strong>OpenAPI</strong> + схемы (<strong>JSON Schema</strong>) — чтобы партнёры и домены понимали формат данных.</li>\n<li>Для событий: <strong>Avro</strong> или <strong>Protobuf</strong> + <strong>Schema Registry</strong> — чтобы менять формат безопасно (версионность).</li>\n</ul>\n<p><strong>Какие бизнес-сценарии поддерживает:</strong></p>\n<ul>\n<li>Быстро подключать партнёров (фарма/электроника) без “ручных согласований”.</li>\n<li>Независимо развивать домены: формат фиксируется контрактом, а не кодом в DWH.</li>\n</ul>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "integration",
+        "partners",
+        "new"
+      ],
+      "position": [
+        705,
+        496
+      ]
+    },
+    {
+      "id": "iaas-cloud",
+      "release": "2026-01-10",
+      "title": "Облако (IaaS: VM, сеть, диски, NAT)",
+      "ring": "adopt",
+      "quadrant": "platforms-and-operations",
+      "body": "<p>Перенос инфраструктуры в облако для масштабирования и надёжности.</p>\n<p><strong>Сценарии:</strong> ускорение отчётности (масштабирование), новые бизнес-направления.</p>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "cloud",
+        "scalability"
+      ],
+      "position": [
+        541,
+        326
+      ]
+    },
+    {
+      "id": "self-service-portal",
+      "release": "2026-01-10",
+      "title": "Портал самообслуживания: Superset/Metabase + витрины данных",
+      "ring": "trial",
+      "quadrant": "tools",
+      "body": "<p><strong>Что используем:</strong>  </p>\n<ul>\n<li><strong>Apache Superset</strong> (или <strong>Metabase</strong>) как портал: дашборды, отчёты, конструктор запросов.  </li>\n<li>Подключение к витринам данных и lakehouse (Trino/SQL).</li>\n</ul>\n<p><strong>Почему не только Power BI:</strong><br>Power BI остаётся для части отчётов, но отдельный портал проще масштабировать по доменам и подключать новые источники без тесной связи с легаси DWH.</p>\n<p><strong>Какие бизнес-сценарии поддерживает:</strong>  </p>\n<ul>\n<li>Быстрое формирование отчётов бизнесом самостоятельно.  </li>\n<li>Масштабирование на новые домены и партнёров.</li>\n</ul>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "bi",
+        "self-service",
+        "new"
+      ],
+      "position": [
+        160,
+        467
+      ]
+    },
+    {
+      "id": "event-driven-integration",
+      "release": "2026-01-10",
+      "title": "События: Kafka + Schema Registry",
+      "ring": "trial",
+      "quadrant": "methods-and-patterns",
+      "body": "<p><strong>Что используем:</strong>  </p>\n<ul>\n<li><strong>Apache Kafka</strong> как шина событий (Managed Kafka в облаке).  </li>\n<li><strong>Schema Registry</strong> для контроля формата событий (совместимость версий).</li>\n</ul>\n<p><strong>Примеры событий:</strong>  </p>\n<ul>\n<li><code>patient.registered</code> (без медкарты, только справочные данные)  </li>\n<li><code>invoice.issued</code>  </li>\n<li><code>payment.completed</code></li>\n</ul>\n<p><strong>Какие бизнес-сценарии поддерживает:</strong>  </p>\n<ul>\n<li>Независимое развитие клиник, финтеха и ИИ (нет прямых связей через DWH).  </li>\n<li>Быстрое подключение партнёров (фарма/электроника) через подписку на события.  </li>\n<li>Снижение нагрузки на DWH и уменьшение “ручных трансформаций”.</li>\n</ul>\n",
+      "featured": true,
+      "flag": "default",
+      "tags": [
+        "integration",
+        "domains",
+        "new"
+      ],
+      "position": [
+        556,
+        601
+      ]
+    }
+  ]
+}

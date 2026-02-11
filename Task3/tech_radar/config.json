@@ -1,0 +1,95 @@
+{
+  "basePath": "/",
+  "logoFile": "logo.svg",
+  "toggles": {
+    "showChart": true,
+    "showTagFilter": true,
+    "showQuadrantList": true,
+    "showEmptyRings": false
+  },
+  "sections": [
+    "radar",
+    "tags",
+    "list"
+  ],
+  "quadrants": [
+    {
+      "id": "languages-and-frameworks",
+      "title": "Языки и фреймворки",
+      "description": "На чём пишем сервисы",
+      "color": "#a3b18a"
+    },
+    {
+      "id": "platforms-and-operations",
+      "title": "Платформы",
+      "description": "Облако, виртуалки, сети",
+      "color": "#3f633e"
+    },
+    {
+      "id": "tools",
+      "title": "Инструменты",
+      "description": "CI/CD, IaC, мониторинг, безопасность",
+      "color": "#588157"
+    },
+    {
+      "id": "methods-and-patterns",
+      "title": "Методы и подходы",
+      "description": "Как строим архитектуру и интеграции",
+      "color": "#40713f"
+    }
+  ],
+  "rings": [
+    {
+      "id": "adopt",
+      "title": "Активно используем",
+      "color": "#2a9d8f",
+      "radius": 0.5,
+      "strokeWidth": 5
+    },
+    {
+      "id": "trial",
+      "title": "Пробуем",
+      "color": "#457b9d",
+      "radius": 0.69,
+      "strokeWidth": 3
+    },
+    {
+      "id": "assess",
+      "title": "Изучаем",
+      "color": "#bc6c25",
+      "radius": 0.85,
+      "strokeWidth": 2
+    },
+    {
+      "id": "hold",
+      "title": "Выводим",
+      "color": "#d62828",
+      "radius": 1.0,
+      "strokeWidth": 1
+    }
+  ],
+  "flags": {
+    "new": {
+      "color": "#f1235a",
+      "title": "Новое",
+      "titleShort": "N",
+      "description": "Новое в этой версии"
+    },
+    "changed": {
+      "color": "#40a7d1",
+      "title": "Изменено",
+      "titleShort": "C",
+      "description": "Недавно менялось"
+    },
+    "default": {
+      "description": "Без изменений"
+    }
+  },
+  "labels": {
+    "title": "Технический радар — Будущее 2.0",
+    "quadrant": "Области",
+    "quadrantOverview": "Подробнее",
+    "filterByTag": "Фильтр по тегам",
+    "footer": "Учебный артефакт для задания 3"
+  }
+}
